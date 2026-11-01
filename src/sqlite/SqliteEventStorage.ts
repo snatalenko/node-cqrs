@@ -1,17 +1,18 @@
 import { randomUUID } from 'node:crypto';
 import type { Statement, Database } from 'better-sqlite3';
-import type {
-	IIdentifierProvider,
-	IEvent,
-	IEventSet,
-	EventQueryAfter,
-	IEventStorageReader,
-	IEventStream,
-	Identifier,
-	IDispatchPipelineProcessor,
-	DispatchPipelineBatch,
-	DispatchPipelineEnvelope,
-	AggregateEventsQueryParams
+import {
+	type IIdentifierProvider,
+	type IEvent,
+	type IEventSet,
+	type EventQueryAfter,
+	type IEventStorageReader,
+	type IEventStream,
+	type Identifier,
+	type IDispatchPipelineProcessor,
+	type DispatchPipelineBatch,
+	type DispatchPipelineEnvelope,
+	type AggregateEventsQueryParams,
+	isSnapshotEvent
 } from '../interfaces/index.ts';
 import { parseSagaId, serializeEvent } from '../utils/index.ts';
 import { ConcurrencyError } from '../errors/index.ts';
@@ -334,8 +335,12 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 			if (!item.event)
 				throw new Error('Event batch does not contain `event`');
 
-			events.push(item.event);
+			if (!isSnapshotEvent(item.event))
+				events.push(item.event);
 		}
+
+		if (!events.length)
+			return batch;
 
 		const meta = extractMeta(batch[0]);
 		const ignoreConcurrencyError = batch[0]?.ignoreConcurrencyError;

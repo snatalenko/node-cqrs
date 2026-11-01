@@ -17,7 +17,8 @@ import {
 	type IIdentifierProvider,
 	type ILogger,
 	type Identifier,
-	DEFAULT_EVENT_FEED_ORIGIN
+	DEFAULT_EVENT_FEED_ORIGIN,
+	isSnapshotEvent
 } from '../interfaces/index.ts';
 import { ConcurrencyError } from '../errors/index.ts';
 import { assertFunction, assertNonNegativeInteger, assertPositiveInteger, assertString, parseSagaId } from '../utils/index.ts';
@@ -555,8 +556,12 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 			if (!item.event)
 				throw new Error('Event batch does not contain `event`');
 
-			events.push(item.event);
+			if (!isSnapshotEvent(item.event))
+				events.push(item.event);
 		}
+
+		if (!events.length)
+			return batch;
 
 		await this.commitEvents(events, {
 			ignoreConcurrencyError: batch[0]?.ignoreConcurrencyError,

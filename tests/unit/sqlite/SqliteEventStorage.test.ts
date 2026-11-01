@@ -386,6 +386,29 @@ describe('SqliteEventStorage', () => {
 			await expect(storage.process([{ event: duplicate, ignoreConcurrencyError: true }])).resolves.toBeDefined();
 		});
 
+		it('does not persist snapshot events and passes them on to the next processor', async () => {
+			const aggregateId = 'a0000000000000000000000000000010';
+			const event = { id: 'a0000000000000000000000000000001', type: 'Created', aggregateId, aggregateVersion: 1 };
+			const snapshot = { type: 'snapshot', aggregateId, aggregateVersion: 2, payload: {} };
+			const batch = [{ event }, { event: snapshot }];
+
+			const result = await storage.process(batch);
+
+			const results = [];
+			for await (const e of storage.getAggregateEvents(aggregateId))
+				results.push(e);
+
+			expect(results).toEqual([event]);
+			expect(result).toBe(batch);
+		});
+
+		it('skips committing a batch of snapshot events only', async () => {
+			const snapshot = { type: 'snapshot', aggregateId: 'a0000000000000000000000000000010', aggregateVersion: 1, payload: {} };
+			const batch = [{ event: snapshot }];
+
+			await expect(storage.process(batch)).resolves.toBe(batch);
+		});
+
 		it('throws when batch item does not contain event', async () => {
 			try {
 				await storage.process([{}] as any);

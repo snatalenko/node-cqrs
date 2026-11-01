@@ -259,6 +259,21 @@ describe('InMemoryEventStorage', () => {
 			}
 		});
 
+		it('does not persist snapshot events and passes them on to the next processor', async () => {
+			const event = { type: 'Created', aggregateId: 'a1', aggregateVersion: 1 };
+			const snapshot = { type: 'snapshot', aggregateId: 'a1', aggregateVersion: 2, payload: {} };
+			const batch = [{ event }, { event: snapshot }];
+
+			const result = await storage.process(batch);
+
+			const results = [];
+			for await (const e of storage.getAggregateEvents('a1'))
+				results.push(e);
+
+			expect(results).toEqual([event]);
+			expect(result).toBe(batch);
+		});
+
 		it('creates a span for process when tracerFactory is provided', async () => {
 			const spans: string[] = [];
 			const tracer = {

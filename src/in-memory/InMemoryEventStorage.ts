@@ -11,7 +11,8 @@ import {
 	type IDispatchPipelineProcessor,
 	type DispatchPipelineBatch,
 	type AggregateEventsQueryParams,
-	isIdentifier
+	isIdentifier,
+	isSnapshotEvent
 } from '../interfaces/index.ts';
 import { recordSpanError, spanContext } from '../telemetry/index.ts';
 import { assertIdentifier, parseSagaId } from '../utils/index.ts';
@@ -150,8 +151,12 @@ export class InMemoryEventStorage implements
 				if (!event)
 					throw new Error('Event batch does not contain `event`');
 
-				events.push(event);
+				if (!isSnapshotEvent(event))
+					events.push(event);
 			}
+
+			if (!events.length)
+				return batch;
 
 			if (batch.at(0)?.ignoreConcurrencyError)
 				await this.commitEvents(events, { ignoreConcurrencyError: true });

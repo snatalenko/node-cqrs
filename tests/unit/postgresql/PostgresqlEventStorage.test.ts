@@ -299,6 +299,25 @@ describe('PostgresqlEventStorage', () => {
 			await expect(storage.process([{ event: duplicate, ignoreConcurrencyError: true }])).resolves.toBeDefined();
 		});
 
+		it('does not persist snapshot events and passes them on to the next processor', async () => {
+			const event = { id: 'event1', type: 'Created', aggregateId: 'aggregate1', aggregateVersion: 1 };
+			const snapshot = { type: 'snapshot', aggregateId: 'aggregate1', aggregateVersion: 2, payload: {} };
+			const batch = [{ event }, { event: snapshot }];
+
+			const result = await storage.process(batch);
+
+			expect(db.events.map(e => e.type)).toEqual(['Created']);
+			expect(result).toBe(batch);
+		});
+
+		it('skips committing a batch of snapshot events only', async () => {
+			const snapshot = { type: 'snapshot', aggregateId: 'aggregate1', aggregateVersion: 1, payload: {} };
+			const batch = [{ event: snapshot }];
+
+			await expect(storage.process(batch)).resolves.toBe(batch);
+			expect(db.events).toEqual([]);
+		});
+
 		it('throws when batch item does not contain event', async () => {
 			await expect(storage.process([{}] as any))
 				.rejects.toThrow('Event batch does not contain `event`');

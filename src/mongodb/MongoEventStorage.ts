@@ -11,7 +11,8 @@ import {
 	type IEventStream,
 	type IIdentifierProvider,
 	type Identifier,
-	isIdentifier
+	isIdentifier,
+	isSnapshotEvent
 } from '../interfaces/index.ts';
 import { parseSagaId } from '../utils/index.ts';
 import { ConcurrencyError } from '../errors/index.ts';
@@ -293,8 +294,12 @@ export class MongoEventStorage implements
 			if (!event)
 				throw new Error('Event batch does not contain `event`');
 
-			events.push(event);
+			if (!isSnapshotEvent(event))
+				events.push(event);
 		}
+
+		if (!events.length)
+			return batch;
 
 		await this.commitEvents(events, {
 			ignoreConcurrencyError: batch[0]?.ignoreConcurrencyError

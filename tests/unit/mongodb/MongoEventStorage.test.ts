@@ -475,6 +475,26 @@ describe('MongoEventStorage', () => {
 			expect(result).toBe(batch);
 		});
 
+		it('does not persist snapshot events and passes them on to the next processor', async () => {
+			const event = { type: 'UserCreated', aggregateId: 'agg1', aggregateVersion: 1 };
+			const snapshot = { type: 'snapshot', aggregateId: 'agg1', aggregateVersion: 2, payload: {} };
+			const batch = [{ event }, { event: snapshot }];
+
+			const result = await storage.process(batch as any);
+
+			expect(mockCollection.insertOne).toHaveBeenCalledTimes(1);
+			expect(mockCollection.insertOne.mock.calls[0][0]).toHaveProperty('type', 'UserCreated');
+			expect(result).toBe(batch);
+		});
+
+		it('skips committing a batch of snapshot events only', async () => {
+			const snapshot = { type: 'snapshot', aggregateId: 'agg1', aggregateVersion: 1, payload: {} };
+			const batch = [{ event: snapshot }];
+
+			await expect(storage.process(batch as any)).resolves.toBe(batch);
+			expect(mockCollection.insertOne).not.toHaveBeenCalled();
+		});
+
 		it('propagates ConcurrencyError from commitEvents', async () => {
 			const error = Object.assign(new Error('duplicate key'), { code: 11000 });
 			mockCollection.insertOne.mockRejectedValue(error);
