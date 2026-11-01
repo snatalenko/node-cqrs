@@ -1,3 +1,13 @@
+## [1.3.0-alpha.20](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.19...v1.3.0-alpha.20) (2026-11-01)
+
+### Fixes
+
+* Snapshot events being persisted to event storages alongside regular events ([219a4ac](https://github.com/snatalenko/node-cqrs/commit/219a4ac1be526d88b948a63e7990b48366ec50b0))
+
+### Security
+
+* Fix some vulnerabilities in dev dependencies ([9074172](https://github.com/snatalenko/node-cqrs/commit/9074172c988027425227b156796e633a5bf6f8fd))
+
 ## [1.3.0-alpha.19](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.18...v1.3.0-alpha.19) (2026-10-18)
 
 ### Features
