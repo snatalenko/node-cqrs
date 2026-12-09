@@ -1,3 +1,9 @@
+## [1.3.0-alpha.21](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.20...v1.3.0-alpha.21) (2026-12-09)
+
+### Changes
+
+* Stop persisting dispatch meta in SQLite and PostgreSQL event storages ([dcae92c](https://github.com/snatalenko/node-cqrs/commit/dcae92cff1ba9e3016e5aa32b005eae2622f4967))
+
 ## [1.3.0-alpha.20](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.19...v1.3.0-alpha.20) (2026-11-01)
 
 ### Fixes
