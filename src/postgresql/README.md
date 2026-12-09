@@ -398,7 +398,8 @@ registered as the feed must be the one committing events, so that it can skip th
 is not detected by capability, so name its `eventStorage` and `identifierProvider` roles explicitly.
 
 The feed reads new events from the events table and dispatches them with `meta.origin` set to the feed origin,
-`'external'` by default. It skips events committed by the same storage instance, which are already published
+`'external'` by default, and no other meta: dispatch meta is not stored, as it holds process-local objects such as
+spans. It skips events committed by the same storage instance, which are already published
 locally, and events committed before it started, which projections read while restoring. The event store starts it
 before projections read events to restore; it stops on `SIGINT` and `SIGTERM` when `process` is registered in the
 container, or with `await storage.stopEventFeed()`.

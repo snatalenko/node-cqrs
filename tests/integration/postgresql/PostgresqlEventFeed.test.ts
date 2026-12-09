@@ -129,7 +129,7 @@ describe('PostgresqlEventStorage event feed (integration)', () => {
 		expect(deliveredIds(deliveries)).toEqual(['remote-1', 'remote-2', 'remote-3']);
 		expect(deliveries[0]).toEqual({
 			events: [{ id: 'remote-1', type: 'A' }, { id: 'remote-2', type: 'B' }],
-			meta: { origin: 'external', custom: 'value' }
+			meta: { origin: 'external' }
 		});
 		expect(deliveries[1].events).toEqual([{ id: 'remote-3', type: 'C', sagaOrigins: { SagaA: 'remote-1' } }]);
 	});

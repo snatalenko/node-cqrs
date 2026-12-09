@@ -3,14 +3,12 @@ import type { IContainer } from 'node-cqrs';
 import {
 	type AggregateEventsQueryParams,
 	type DispatchPipelineBatch,
-	type DispatchPipelineEnvelope,
 	type EventQueryAfter,
 	type IDispatchPipelineProcessor,
 	type IEvent,
 	type IEventDispatcher,
 	type EventFeedParams,
 	type IEventFeed,
-	type IEventMeta,
 	type IEventSet,
 	type IEventStorageReader,
 	type IEventStream,
@@ -33,7 +31,6 @@ type EventRow = {
 	aggregate_version: number | null;
 	type: string;
 	data: unknown;
-	meta: unknown;
 	position: string | number;
 	saga_origins: unknown | null;
 };
@@ -46,7 +43,6 @@ type SagaEventRow = {
 	aggregate_version: number | null;
 	type: string | null;
 	data: unknown;
-	meta: unknown;
 	position: string | number | null;
 	saga_origins: unknown | null;
 };
@@ -103,14 +99,6 @@ type PostgresqlError = Error & {
 	code?: string;
 	constraint?: string;
 };
-
-function extractMeta(envelope: DispatchPipelineEnvelope): Record<string, unknown> | null {
-	const { event: _event, ignoreConcurrencyError: _ignore, otelSpan: _otelSpan, ...rest } = envelope;
-	if (Object.keys(rest).length === 0)
-		return null;
-
-	return rest;
-}
 
 function parseJson(value: unknown): unknown {
 	if (typeof value !== 'string')
@@ -251,7 +239,6 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 				aggregate_version INTEGER,
 				type TEXT NOT NULL,
 				data JSONB NOT NULL,
-				meta JSONB,
 				check_concurrency BOOLEAN NOT NULL DEFAULT TRUE
 			)
 		`);
@@ -306,7 +293,6 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 
 	async commitEvents(events: IEventSet, options?: {
 		ignoreConcurrencyError?: boolean;
-		meta?: Record<string, unknown> | null;
 	}): Promise<IEventSet> {
 		// While the feed runs, own events are recorded before they are committed,
 		// so the feed never reads one of them before it is known to be own
@@ -314,7 +300,6 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 		const recordedIds: string[] = [];
 		try {
 			await this.runInTransaction(async () => {
-				const metaJson = options?.meta ? JSON.stringify(options.meta) : null;
 				for (const event of events) {
 					const { sagaOrigins, id, ...eventData } = event;
 					const eventId = id ?? this.getNewId();
@@ -333,17 +318,15 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 							aggregate_version,
 							type,
 							data,
-							meta,
 							check_concurrency
 						)
-						VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7)
+						VALUES ($1, $2, $3, $4, $5::jsonb, $6)
 					`, [
 						eventId,
 						event.aggregateId !== undefined ? String(event.aggregateId) : null,
 						event.aggregateVersion ?? null,
 						event.type,
 						JSON.stringify(eventData),
-						metaJson,
 						!options?.ignoreConcurrencyError
 					]);
 
@@ -396,7 +379,6 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 				e.aggregate_version,
 				e.type,
 				e.data,
-				e.meta,
 				e.position,
 				jsonb_object_agg(sr.saga_descriptor, sr.origin_id)
 					FILTER (WHERE sr.saga_descriptor IS NOT NULL) AS saga_origins
@@ -411,7 +393,7 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 					OR e.type = ANY($3::text[])
 					OR ($4 = 'last' AND e.id = tail.tail_id)
 				)
-			GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.meta, e.position
+			GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.position
 			ORDER BY e.position
 		`, [
 			String(aggregateId),
@@ -447,7 +429,6 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 				e.aggregate_version,
 				e.type,
 				e.data,
-				e.meta,
 				e.position,
 				e.saga_origins
 			FROM bounds b
@@ -458,7 +439,6 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 					e.aggregate_version,
 					e.type,
 					e.data,
-					e.meta,
 					e.position,
 					jsonb_object_agg(sr.saga_descriptor, sr.origin_id)
 						FILTER (WHERE sr.saga_descriptor IS NOT NULL) AS saga_origins
@@ -474,7 +454,7 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 					AND e.position >= b.origin_position
 					AND e.position < b.before_position
 					AND (e.id = $2 OR filter_sr.event_id IS NOT NULL)
-				GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.meta, e.position
+				GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.position
 				ORDER BY e.position
 			) e ON TRUE
 			ORDER BY e.position
@@ -524,7 +504,6 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 				e.aggregate_version,
 				e.type,
 				e.data,
-				e.meta,
 				e.position,
 				jsonb_object_agg(sr.saga_descriptor, sr.origin_id)
 					FILTER (WHERE sr.saga_descriptor IS NOT NULL) AS saga_origins
@@ -542,7 +521,7 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 						)
 					)
 				)
-			GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.meta, e.position, e.tx_id
+			GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.position, e.tx_id
 			ORDER BY e.tx_id, e.position
 		`, [eventTypes, cursor?.tx_id ?? null, cursor?.position ?? null]);
 
@@ -564,8 +543,7 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 			return batch;
 
 		await this.commitEvents(events, {
-			ignoreConcurrencyError: batch[0]?.ignoreConcurrencyError,
-			meta: extractMeta(batch[0])
+			ignoreConcurrencyError: batch[0]?.ignoreConcurrencyError
 		});
 
 		return batch;
@@ -680,7 +658,6 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 				e.aggregate_version,
 				e.type,
 				e.data,
-				e.meta,
 				e.position,
 				e.tx_id::text AS tx_id,
 				jsonb_object_agg(sr.saga_descriptor, sr.origin_id)
@@ -690,7 +667,7 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 				ON sr.event_id = e.id
 			WHERE (e.tx_id, e.position) > ($1::xid8, $2::bigint)
 				AND e.tx_id < pg_snapshot_xmin(pg_current_snapshot())
-			GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.meta, e.position, e.tx_id
+			GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.position, e.tx_id
 			ORDER BY e.tx_id, e.position
 			LIMIT $3
 		`, [cursor.txId, cursor.position, limit]);
@@ -700,7 +677,7 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 
 	/**
 	 * Dispatches events of other instances in commit order.
-	 * Events of one transaction are dispatched together, as on the committing instance, since they share meta.
+	 * Events of one transaction are dispatched together, as on the committing instance.
 	 */
 	async #deliverFeedRows(rows: FeedRow[], eventDispatcher: IEventDispatcher): Promise<void> {
 		const otherInstanceRows = rows.filter(row => !this.#ownEventIds.has(row.id));
@@ -714,12 +691,8 @@ export class PostgresqlEventStorage extends AbstractPostgresqlAccessor implement
 	}
 
 	async #dispatchTransaction(rows: FeedRow[], eventDispatcher: IEventDispatcher) {
-		// spans of other processes are not restored, since they are stored as plain objects
-		const { otelSpan: _otelSpan, ...meta } = (parseJson(rows[0].meta) ?? {}) as IEventMeta;
-		await eventDispatcher.dispatch(rows.map(reconstructEvent), {
-			...meta,
-			origin: this.#feedOrigin
-		});
+		// dispatch meta of other instances is not stored, as it holds process-local objects such as spans
+		await eventDispatcher.dispatch(rows.map(reconstructEvent), { origin: this.#feedOrigin });
 	}
 
 	/** Listens for notifications on a dedicated connection, when a listener factory is configured */

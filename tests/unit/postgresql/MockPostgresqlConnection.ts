@@ -26,7 +26,6 @@ type StoredEvent = {
 	aggregateVersion: number | null;
 	type: string;
 	data: unknown;
-	meta: unknown;
 	checkConcurrency: boolean;
 };
 
@@ -108,7 +107,7 @@ export class MockPostgresqlConnection implements PostgresqlConnection {
 		if (sql.startsWith('select e.id') && sql.includes('e.tx_id::text as tx_id'))
 			return this.getFeedBatch<TRow>(values);
 
-		if (sql.includes('insert into') && sql.includes('aggregate_version') && sql.includes('meta'))
+		if (sql.includes('insert into') && sql.includes('aggregate_version') && sql.includes('check_concurrency'))
 			return this.insertEvent(values);
 
 		if (sql.includes('insert into') && sql.includes('saga_descriptor') && sql.includes('origin_id'))
@@ -320,7 +319,7 @@ export class MockPostgresqlConnection implements PostgresqlConnection {
 			});
 		}
 
-		const checkConcurrency = values[6] !== false;
+		const checkConcurrency = values[5] !== false;
 		if (
 			checkConcurrency &&
 			values[1] !== null &&
@@ -344,7 +343,6 @@ export class MockPostgresqlConnection implements PostgresqlConnection {
 			aggregateVersion: values[2] === null ? null : Number(values[2]),
 			type: String(values[3]),
 			data: JSON.parse(String(values[4])),
-			meta: values[5] === null ? null : JSON.parse(String(values[5])),
 			checkConcurrency
 		});
 
@@ -430,7 +428,6 @@ export class MockPostgresqlConnection implements PostgresqlConnection {
 			aggregate_version: null,
 			type: null,
 			data: null,
-			meta: null,
 			position: null,
 			saga_origins: null
 		} as TRow]);
@@ -548,7 +545,6 @@ export class MockPostgresqlConnection implements PostgresqlConnection {
 			aggregate_version: event.aggregateVersion,
 			type: event.type,
 			data: event.data,
-			meta: event.meta,
 			position: event.position,
 			saga_origins: this.sagaOriginsForEvent(event.id)
 		};
@@ -621,10 +617,7 @@ export class MockPostgresqlConnection implements PostgresqlConnection {
 			...event,
 			data: typeof event.data === 'object' && event.data !== null ?
 				JSON.parse(JSON.stringify(event.data)) :
-				event.data,
-			meta: typeof event.meta === 'object' && event.meta !== null ?
-				JSON.parse(JSON.stringify(event.meta)) :
-				event.meta
+				event.data
 		}));
 	}
 }

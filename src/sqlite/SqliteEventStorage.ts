@@ -10,7 +10,6 @@ import {
 	type Identifier,
 	type IDispatchPipelineProcessor,
 	type DispatchPipelineBatch,
-	type DispatchPipelineEnvelope,
 	type AggregateEventsQueryParams,
 	isSnapshotEvent
 } from '../interfaces/index.ts';
@@ -25,7 +24,6 @@ type EventRow = {
 	aggregate_version: number | null;
 	type: string;
 	data: string;
-	meta: string | null;
 	rowid: number;
 	saga_origins: string | null;
 };
@@ -33,14 +31,6 @@ type EventRow = {
 type RowidRow = {
 	rowid: number;
 };
-
-function extractMeta(envelope: DispatchPipelineEnvelope): Record<string, unknown> | null {
-	const { event: _event, ignoreConcurrencyError: _ignore, ...rest } = envelope;
-	if (Object.keys(rest).length === 0)
-		return null;
-
-	return rest;
-}
 
 function reconstructEvent(row: EventRow): Readonly<IEvent> {
 	const data = JSON.parse(row.data);
@@ -60,7 +50,7 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 	IIdentifierProvider,
 	IDispatchPipelineProcessor {
 
-	#insertEventQuery!: Statement<[Buffer, Buffer | null, number | null, string, string, string | null]>;
+	#insertEventQuery!: Statement<[Buffer, Buffer | null, number | null, string, string]>;
 	#insertSagaRefQuery!: Statement<[string, Buffer, Buffer]>;
 	#checkConcurrencyQuery!: Statement<[Buffer, number], 1 | null>;
 	#getRowidQuery!: Statement<[Buffer], RowidRow>;
@@ -86,8 +76,7 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 			aggregate_id BLOB,
 			aggregate_version INTEGER,
 			type TEXT NOT NULL,
-			data JSON NOT NULL,
-			meta JSON
+			data JSON NOT NULL
 		)`);
 
 		db.exec(`CREATE TABLE IF NOT EXISTS tbl_event_sagas (
@@ -102,8 +91,8 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 		db.exec('CREATE INDEX IF NOT EXISTS idx_event_sagas_event_id ON tbl_event_sagas (event_id)');
 
 		this.#insertEventQuery = db.prepare(`
-			INSERT INTO tbl_events (id, aggregate_id, aggregate_version, type, data, meta)
-			VALUES (?, ?, ?, ?, ?, ?)
+			INSERT INTO tbl_events (id, aggregate_id, aggregate_version, type, data)
+			VALUES (?, ?, ?, ?, ?)
 		`);
 
 		this.#insertSagaRefQuery = db.prepare(`
@@ -136,7 +125,6 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 				e.aggregate_version,
 				e.type,
 				e.data,
-				e.meta,
 				e.rowid,
 				NULLIF(
 					json_group_object(sr.saga_descriptor, lower(hex(sr.origin_id)))
@@ -154,7 +142,7 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 					OR e.type IN (SELECT value FROM json_each(@eventTypes))
 					OR (@tail = 'last' AND e.id = tail.tail_id)
 				)
-			GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.meta, e.rowid
+			GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.rowid
 			ORDER BY e.rowid
 		`);
 
@@ -165,7 +153,6 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 				e.aggregate_version,
 				e.type,
 				e.data,
-				e.meta,
 				e.rowid,
 				NULLIF(
 					json_group_object(all_sr.saga_descriptor, lower(hex(all_sr.origin_id)))
@@ -181,7 +168,7 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 				ON all_sr.event_id = e.id
 			WHERE e.rowid >= @originRowid AND e.rowid < @beforeRowid
 				AND (e.id = @originId OR sr.event_id IS NOT NULL)
-			GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.meta, e.rowid
+			GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.rowid
 			ORDER BY e.rowid
 		`);
 
@@ -192,7 +179,6 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 				e.aggregate_version,
 				e.type,
 				e.data,
-				e.meta,
 				e.rowid,
 				NULLIF(
 					json_group_object(sr.saga_descriptor, lower(hex(sr.origin_id)))
@@ -203,7 +189,7 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 			LEFT JOIN tbl_event_sagas sr
 				ON sr.event_id = e.id
 			WHERE e.rowid > ?
-			GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.meta, e.rowid
+			GROUP BY e.id, e.aggregate_id, e.aggregate_version, e.type, e.data, e.rowid
 			ORDER BY e.rowid
 		`);
 
@@ -216,10 +202,7 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 
 	async commitEvents(events: IEventSet, options?: {
 		ignoreConcurrencyError?: boolean;
-		meta?: Record<string, unknown> | null;
 	}): Promise<IEventSet> {
-		const metaJson = options?.meta ? JSON.stringify(options.meta) : null;
-
 		await this.runExclusively(db => db.transaction(() => {
 			for (const event of events) {
 				if (event.aggregateId !== undefined)
@@ -240,8 +223,7 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 					event.aggregateId !== undefined ? guid(event.aggregateId) : null,
 					event.aggregateVersion ?? null,
 					event.type,
-					serializeEvent(eventData),
-					metaJson
+					serializeEvent(eventData)
 				);
 
 				if (sagaOrigins) {
@@ -342,10 +324,10 @@ export class SqliteEventStorage extends AbstractSqliteAccessor implements
 		if (!events.length)
 			return batch;
 
-		const meta = extractMeta(batch[0]);
+		// dispatch meta is not stored: it holds process-local objects, such as spans, that do not survive serialization
 		const ignoreConcurrencyError = batch[0]?.ignoreConcurrencyError;
 
-		await this.commitEvents(events, { ignoreConcurrencyError, meta });
+		await this.commitEvents(events, { ignoreConcurrencyError });
 
 		return batch;
 	}

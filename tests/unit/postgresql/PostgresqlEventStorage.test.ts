@@ -280,13 +280,13 @@ describe('PostgresqlEventStorage', () => {
 	});
 
 	describe('process', () => {
-		it('commits events from pipeline batch with envelope metadata', async () => {
+		it('commits events from pipeline batch', async () => {
 			const event = { id: 'event1', type: 'Created', aggregateId: 'aggregate1', aggregateVersion: 1 };
 			const batch = [{ event, origin: 'test-origin' }];
 
 			await storage.process(batch);
 
-			expect(db.events[0].meta).toEqual({ origin: 'test-origin' });
+			expect(db.events.map(e => e.id)).toEqual(['event1']);
 		});
 
 		it('forwards ignoreConcurrencyError from the envelope', async () => {
@@ -392,16 +392,17 @@ describe('PostgresqlEventStorage', () => {
 			await Promise.all(feeds.map(feed => feed.stopEventFeed()));
 		});
 
-		it('dispatches events committed by other instances with the feed origin, skipping own and earlier events',
+		it('dispatches events committed by other instances with the feed origin only, skipping own and earlier events',
 			async () => {
 				await storage.commitEvents([{ id: 'earlier', type: 'A' }]);
 				const feed = createFeed({ pollInterval: 5, eventFeedOrigin: 'replica' });
 				await feed.startEventFeed();
 
 				await feed.commitEvents([{ id: 'own', type: 'A' }]);
-				await storage.commitEvents([{ id: 'remote-1', type: 'A' }, { id: 'remote-2', type: 'B' }], {
-					meta: { origin: 'internal', custom: 'value', otelSpan: { stored: true } }
-				});
+				await storage.process([
+					{ event: { id: 'remote-1', type: 'A' }, origin: 'internal', custom: 'value', otelSpan: {} },
+					{ event: { id: 'remote-2', type: 'B' }, origin: 'internal', custom: 'value', otelSpan: {} }
+				] as any);
 				await storage.commitEvents([{ id: 'remote-3', type: 'A' }]);
 
 				await waitUntil(() => dispatchedIds().length >= 3);
@@ -409,7 +410,7 @@ describe('PostgresqlEventStorage', () => {
 				expect(dispatchedIds()).toEqual(['remote-1', 'remote-2', 'remote-3']);
 				expect(dispatcher.dispatch).toHaveBeenNthCalledWith(1,
 					[{ id: 'remote-1', type: 'A' }, { id: 'remote-2', type: 'B' }],
-					{ custom: 'value', origin: 'replica' });
+					{ origin: 'replica' });
 				expect(dispatcher.dispatch).toHaveBeenNthCalledWith(2, [{ id: 'remote-3', type: 'A' }], { origin: 'replica' });
 			});
 
