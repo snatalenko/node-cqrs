@@ -1,3 +1,9 @@
+## [1.3.0-alpha.22](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.21...v1.3.0-alpha.22) (2026-12-09)
+
+### Security
+
+* Update dependencies ([d4f956b](https://github.com/snatalenko/node-cqrs/commit/d4f956b2954be01ac4ee1d08aa0f39d6949c65fe))
+
 ## [1.3.0-alpha.21](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.20...v1.3.0-alpha.21) (2026-12-09)
 
 ### Changes
