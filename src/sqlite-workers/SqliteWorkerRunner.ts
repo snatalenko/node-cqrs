@@ -86,6 +86,11 @@ export class SqliteWorkerRunner implements ISqliteWorkerApi {
 		return run(this.#getStatement(handle), params);
 	}
 
+	/** @internal */
+	releasePrepared(handle: SqliteWorkerStatementHandle): void {
+		this.#statements.delete(handle);
+	}
+
 	#getStatement<TRow>(handle: SqliteWorkerStatementHandle): Statement<unknown[], TRow> {
 		const statement = this.#statements.get(handle);
 		if (!statement)
