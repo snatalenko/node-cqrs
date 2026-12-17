@@ -1,3 +1,125 @@
+## [1.3.0-alpha.23](https://github.com/snatalenko/node-cqrs/compare/v1.2.2-beta.2...v1.3.0-alpha.23) (2026-12-17)
+
+## [1.3.0-alpha.22](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.21...v1.3.0-alpha.22) (2026-12-09)
+
+### Security
+
+* Update dependencies ([d4f956b](https://github.com/snatalenko/node-cqrs/commit/d4f956b2954be01ac4ee1d08aa0f39d6949c65fe))
+
+## [1.3.0-alpha.21](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.20...v1.3.0-alpha.21) (2026-12-09)
+
+### Changes
+
+* Stop persisting dispatch meta in SQLite and PostgreSQL event storages ([dcae92c](https://github.com/snatalenko/node-cqrs/commit/dcae92cff1ba9e3016e5aa32b005eae2622f4967))
+
+## [1.3.0-alpha.20](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.19...v1.3.0-alpha.20) (2026-11-01)
+
+### Fixes
+
+* Snapshot events being persisted to event storages alongside regular events ([219a4ac](https://github.com/snatalenko/node-cqrs/commit/219a4ac1be526d88b948a63e7990b48366ec50b0))
+
+### Security
+
+* Fix some vulnerabilities in dev dependencies ([9074172](https://github.com/snatalenko/node-cqrs/commit/9074172c988027425227b156796e633a5bf6f8fd))
+
+## [1.3.0-alpha.19](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.18...v1.3.0-alpha.19) (2026-10-18)
+
+### Features
+
+* Event feeds for multi-node deployments, with a PostgreSQL event feed, a RabbitMQ event bridge and in-memory projection deduplication ([6fdfa8f](https://github.com/snatalenko/node-cqrs/commit/6fdfa8ffd7c57141a32ac5c4632a1b99d834c5fc))
+
+## [1.3.0-alpha.18](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.17...v1.3.0-alpha.18) (2026-10-11)
+
+### Features
+
+* Pass projection name and schema version to database connection factories ([2c66ce5](https://github.com/snatalenko/node-cqrs/commit/2c66ce56f0afc7960ded30fa8f74e50f92c866cc))
+
+## [1.3.0-alpha.17](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.16...v1.3.0-alpha.17) (2026-10-10)
+
+### Changes
+
+* Record restore checkpoint during restoration only, unless shouldRecordLastEvent opts in for runtime events ([6c2135d](https://github.com/snatalenko/node-cqrs/commit/6c2135dde77a0f1e02bf3700a8af3694f99484b5))
+
+## [1.3.0-alpha.16](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.15...v1.3.0-alpha.16) (2026-10-10)
+
+### Features
+
+* projectionMode option (concurrent, per-aggregate, sequential), default per-aggregate for PostgreSQL object projections ([14ea23a](https://github.com/snatalenko/node-cqrs/commit/14ea23a8ed1ce7aa335f653fa4e522e392ccc3f4))
+
+## [1.3.0-alpha.15](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.14...v1.3.0-alpha.15) (2026-10-10)
+
+### Changes
+
+* Run projections in view transactions, add SQLite transactions ([341bbf1](https://github.com/snatalenko/node-cqrs/commit/341bbf1aef930089d7af3f5191c0e35abd8a6932))
+
+## [1.3.0-alpha.14](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.13...v1.3.0-alpha.14) (2026-10-09)
+
+### Internal Fixes
+
+* Make PostgreSQL schema initialization safe under concurrency and rollbacks ([637e15e](https://github.com/snatalenko/node-cqrs/commit/637e15e0619c6866b83a1f126ab0d44f08e7ea44))
+
+### Documentation
+
+* Hide internal fixes from final changelog ([a9aede9](https://github.com/snatalenko/node-cqrs/commit/a9aede97f2d99ab1da817f31ee60951642473d9a))
+
+## [1.3.0-alpha.13](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.9...v1.3.0-alpha.13) (2026-10-06)
+
+### Features
+
+* Await projected events with eventTracker.waitFor(); require Node.js 18+ ([45357be](https://github.com/snatalenko/node-cqrs/commit/45357bea7cb6620be5330ae462fb34ab55292cc6))
+
+### Build System
+
+* Make publishing dependent on Audit, Lint, and Tests ([3986462](https://github.com/snatalenko/node-cqrs/commit/39864628a4f2f245ef35087a29b69e100efeb7eb))
+
+## [1.3.0-alpha.9](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.8...v1.3.0-alpha.9) (2026-10-02)
+
+### Build System
+
+* Upgrade TS to v6 ([ea7df5d](https://github.com/snatalenko/node-cqrs/commit/ea7df5d87e894932df016053bae6761c486e64d2))
+* Upgrade dev dependencies ([5d4c697](https://github.com/snatalenko/node-cqrs/commit/5d4c69794dcad41fe1a6aec5a00ac3d288e750ab))
+
+## [1.3.0-alpha.8](https://github.com/snatalenko/node-cqrs/compare/v1.2.2-beta.1...v1.3.0-alpha.8) (2026-10-02)
+
+### Features
+
+* Transactional PostgreSQL projection base ([36c3387](https://github.com/snatalenko/node-cqrs/commit/36c3387ee560e7a019a004707188fba8c2e7b33a))
+* PostgreSQL event storage ([a567da2](https://github.com/snatalenko/node-cqrs/commit/a567da2597f30013c201d9c2e7c22e94b5abf429))
+* PostgreSQL projection views ([6ac7301](https://github.com/snatalenko/node-cqrs/commit/6ac73012a187de5755b5f9a646d2e816397e143d))
+
+### Changes
+
+* Rename `mongoDbFactory` to `eventStorageMongoDbFactory` for clarity ([14c9088](https://github.com/snatalenko/node-cqrs/commit/14c9088224e2f30adeddf5dc7d7c4bed77f9b855))
+
+### Performance Improvements
+
+* aggregate SQLite saga origins in event queries ([491310e](https://github.com/snatalenko/node-cqrs/commit/491310ecc7263a1f6833ad08fc9b8340f8d434a1))
+
+### Build System
+
+* Update better-sqlite3 dev dependency for Node.js 26 compatibility ([b84a4ba](https://github.com/snatalenko/node-cqrs/commit/b84a4ba79c541bfbe968e24033a0da69eedbd560))
+* Update build action and node versions; separte CI scripts ([e63e374](https://github.com/snatalenko/node-cqrs/commit/e63e374dc0e24104f8482618a0dbad3efd4f7e45))
+* Upgrade conventional-changelog to latest version ([f148536](https://github.com/snatalenko/node-cqrs/commit/f148536cd2e4fa9953354577a5f01bb0e10f6b77))
+
+### Tests
+
+* Handle examples run without infrastructure services available ([fd1494a](https://github.com/snatalenko/node-cqrs/commit/fd1494a2e3c51a11744aaeeb379f4434a46e1a0a))
+
+### Documentation
+
+* Move examples to a separate page ([46ba857](https://github.com/snatalenko/node-cqrs/commit/46ba8572293fde78498a5a3cd37b8eaca7135f18))
+* Improve setup and usage guides for library consumers ([2d05141](https://github.com/snatalenko/node-cqrs/commit/2d0514195eef408f60b3dd1f707b2dfa991519e6))
+
+## [1.2.2-beta.2](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.22...v1.2.2-beta.2) (2026-12-17)
+
+### Fixes
+
+* SQLite worker keeping prepared statements after their AsyncSqliteStatement is discarded ([d981527](https://github.com/snatalenko/node-cqrs/commit/d98152750e00e58eefda0e3af68a1c2c34523f31))
+
+### Build System
+
+* Update dev dependecies ([2e05ea6](https://github.com/snatalenko/node-cqrs/commit/2e05ea6422a6ca716db74bea7ab5799b50f15a1f))
+
 ## [1.3.0-alpha.22](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.21...v1.3.0-alpha.22) (2026-12-09)
 
 ### Security
