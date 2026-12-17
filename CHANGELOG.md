@@ -1,3 +1,15 @@
+## [1.2.2-beta.2](https://github.com/snatalenko/node-cqrs/compare/v1.2.2-beta.1...v1.2.2-beta.2) (2026-12-17)
+
+
+### Fixes
+
+* SQLite worker keeping prepared statements after their AsyncSqliteStatement is discarded ([d981527](https://github.com/snatalenko/node-cqrs/commit/d98152750e00e58eefda0e3af68a1c2c34523f31))
+
+### Build System
+
+* Update dev dependecies ([2e05ea6](https://github.com/snatalenko/node-cqrs/commit/2e05ea6422a6ca716db74bea7ab5799b50f15a1f))
+
+
 ## [1.2.2-beta.1](https://github.com/snatalenko/node-cqrs/compare/v1.2.2-beta.0...v1.2.2-beta.1) (2026-10-02)
 
 
