@@ -1,3 +1,11 @@
+## [1.2.3](https://github.com/snatalenko/node-cqrs/compare/v1.2.2...v1.2.3) (2026-12-21)
+
+
+### Build System
+
+* Bump minimum tested Node.js version to 20 for MongoDB driver compatibility ([8165600](https://github.com/snatalenko/node-cqrs/commit/8165600103c17359ce74f4401a46e89205c991e8))
+
+
 ## [1.2.2](https://github.com/snatalenko/node-cqrs/compare/v1.2.1...v1.2.2) (2026-12-21)
 
 
