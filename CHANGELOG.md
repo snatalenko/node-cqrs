@@ -1,24 +1,12 @@
-## [1.2.2-beta.2](https://github.com/snatalenko/node-cqrs/compare/v1.2.2-beta.1...v1.2.2-beta.2) (2026-12-17)
+## [1.2.3](https://github.com/snatalenko/node-cqrs/compare/v1.2.2...v1.2.3) (2026-12-21)
 
-
-### Fixes
-
-* SQLite worker keeping prepared statements after their AsyncSqliteStatement is discarded ([d981527](https://github.com/snatalenko/node-cqrs/commit/d98152750e00e58eefda0e3af68a1c2c34523f31))
 
 ### Build System
 
-* Update dev dependecies ([2e05ea6](https://github.com/snatalenko/node-cqrs/commit/2e05ea6422a6ca716db74bea7ab5799b50f15a1f))
+* Bump minimum tested Node.js version to 20 for MongoDB driver compatibility ([8165600](https://github.com/snatalenko/node-cqrs/commit/8165600103c17359ce74f4401a46e89205c991e8))
 
 
-## [1.2.2-beta.1](https://github.com/snatalenko/node-cqrs/compare/v1.2.2-beta.0...v1.2.2-beta.1) (2026-10-02)
-
-
-### Tests
-
-* Use compiled SQLite worker in tests for older Node.js versions ([03a30dd](https://github.com/snatalenko/node-cqrs/commit/03a30ddbdc791f73160a8fefddae1c0188127fb9))
-
-
-## [1.2.2-beta.0](https://github.com/snatalenko/node-cqrs/compare/v1.2.1...v1.2.2-beta.0) (2026-09-11)
+## [1.2.2](https://github.com/snatalenko/node-cqrs/compare/v1.2.1...v1.2.2) (2026-12-21)
 
 
 ### Changes
@@ -28,10 +16,19 @@
 ### Fixes
 
 * EventIdAugmentor converting and overwriting non-string event IDs ([09d9e3b](https://github.com/snatalenko/node-cqrs/commit/09d9e3b08a9b27372ad9d89cdb6619e08d93909b))
+* SQLite worker keeping prepared statements after their AsyncSqliteStatement is discarded ([d981527](https://github.com/snatalenko/node-cqrs/commit/d98152750e00e58eefda0e3af68a1c2c34523f31))
 
 ### Documentation
 
 * Fix changelog ([7326958](https://github.com/snatalenko/node-cqrs/commit/73269580b8adf24eb1844144b47c51d0a2d909d3))
+
+### Tests
+
+* Use compiled SQLite worker in tests for older Node.js versions ([03a30dd](https://github.com/snatalenko/node-cqrs/commit/03a30ddbdc791f73160a8fefddae1c0188127fb9))
+
+### Build System
+
+* Update dev dependecies ([2e05ea6](https://github.com/snatalenko/node-cqrs/commit/2e05ea6422a6ca716db74bea7ab5799b50f15a1f))
 
 
 ## [1.2.1](https://github.com/snatalenko/node-cqrs/compare/v1.2.0...v1.2.1) (2026-08-21)
