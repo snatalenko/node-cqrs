@@ -112,13 +112,9 @@
 
 ## [1.2.2-beta.2](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.22...v1.2.2-beta.2) (2026-12-17)
 
-### Fixes
-
-* SQLite worker keeping prepared statements after their AsyncSqliteStatement is discarded ([d981527](https://github.com/snatalenko/node-cqrs/commit/d98152750e00e58eefda0e3af68a1c2c34523f31))
-
 ### Build System
 
-* Update dev dependecies ([2e05ea6](https://github.com/snatalenko/node-cqrs/commit/2e05ea6422a6ca716db74bea7ab5799b50f15a1f))
+* Bump minimum tested Node.js version to 20 for MongoDB driver compatibility ([8165600](https://github.com/snatalenko/node-cqrs/commit/8165600103c17359ce74f4401a46e89205c991e8))
 
 ## [1.3.0-alpha.22](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.21...v1.3.0-alpha.22) (2026-12-09)
 
