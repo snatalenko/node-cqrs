@@ -24,6 +24,15 @@ export default {
 		'/tests/'
 	],
 	transform: {
-		'^.+\\.tsx?$': ['ts-jest']
+		// Jest resolves sources, where the `.js` files that the rewritten imports point to do not exist;
+		// ts-jest turned the rewriting off itself up to 29.4.6
+		'^.+\\.tsx?$': [
+			'ts-jest',
+			{
+				tsconfig: {
+					rewriteRelativeImportExtensions: false
+				}
+			}
+		]
 	}
 };

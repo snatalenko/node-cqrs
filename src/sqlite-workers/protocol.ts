@@ -51,6 +51,9 @@ export interface ISqliteWorkerApi {
 
 	/** @internal */
 	runPrepared(handle: SqliteWorkerStatementHandle, params?: SqliteWorkerQueryParams): SqliteRunResult;
+
+	/** @internal */
+	releasePrepared(handle: SqliteWorkerStatementHandle): void;
 }
 
 export type SqliteWorkerReadyMessage = {

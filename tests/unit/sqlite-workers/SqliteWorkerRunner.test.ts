@@ -69,6 +69,18 @@ describe('SqliteWorkerRunner', () => {
 		expect(() => runner.getPrepared(999)).toThrow("SQLite worker statement '999' does not exist");
 	});
 
+	it('drops a released statement and keeps the others usable', async () => {
+		const runner = await SqliteWorkerRunner.create({ dbLocation: createFixtureDb() });
+		const releasedHandle = runner.prepare('SELECT name FROM records WHERE id = ?');
+		const keptHandle = runner.prepare('SELECT name FROM records WHERE id = ?');
+
+		runner.releasePrepared(releasedHandle);
+
+		expect(() => runner.getPrepared(releasedHandle, [1]))
+			.toThrow(`SQLite worker statement '${releasedHandle}' does not exist`);
+		expect(runner.getPrepared<{ name: string }>(keptHandle, [2])).toEqual({ name: 'beta' });
+	});
+
 	it('validates database configuration and protocol data', async () => {
 		await expect(() => SqliteWorkerRunner.create({ dbLocation: '' }))
 			.rejects.toThrow('Either dbLocation or dbFactoryLocation is required');

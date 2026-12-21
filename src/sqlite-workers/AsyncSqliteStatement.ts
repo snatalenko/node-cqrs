@@ -9,6 +9,12 @@ import type {
 type AsyncSqliteStatementParams<BindParameters extends unknown[]> =
 	SqliteWorkerQueryParams & (BindParameters | Record<string, unknown>);
 
+/** The worker keeps a prepared statement until told to release it, which is once its proxy is collected */
+const collectedStatements = new FinalizationRegistry<() => Promise<void>>(release => {
+	// The worker may be gone by then, along with its statements
+	release().catch(() => undefined);
+});
+
 export class AsyncSqliteStatement<
 	BindParameters extends unknown[] = unknown[],
 	Result = unknown
@@ -23,6 +29,9 @@ export class AsyncSqliteStatement<
 	) {
 		this.#workerApi = workerApi;
 		this.#handle = handle;
+
+		// The callback must not reference `this`, or the statement would never be collected
+		collectedStatements.register(this, async () => workerApi.releasePrepared(handle));
 	}
 
 	async all<TRow = Result>(params?: AsyncSqliteStatementParams<BindParameters>): Promise<TRow[]> {
