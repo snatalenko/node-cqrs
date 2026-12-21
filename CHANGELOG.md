@@ -1,4 +1,6 @@
-## [1.3.0-alpha.23](https://github.com/snatalenko/node-cqrs/compare/v1.2.2-beta.2...v1.3.0-alpha.23) (2026-12-17)
+## [1.3.0-alpha.24](https://github.com/snatalenko/node-cqrs/compare/v1.2.3...v1.3.0-alpha.24) (2026-12-21)
+
+## [1.3.0-alpha.23](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.22...v1.3.0-alpha.23) (2026-12-17)
 
 ## [1.3.0-alpha.22](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.21...v1.3.0-alpha.22) (2026-12-09)
 
@@ -79,7 +81,7 @@
 * Upgrade TS to v6 ([ea7df5d](https://github.com/snatalenko/node-cqrs/commit/ea7df5d87e894932df016053bae6761c486e64d2))
 * Upgrade dev dependencies ([5d4c697](https://github.com/snatalenko/node-cqrs/commit/5d4c69794dcad41fe1a6aec5a00ac3d288e750ab))
 
-## [1.3.0-alpha.8](https://github.com/snatalenko/node-cqrs/compare/v1.2.2-beta.1...v1.3.0-alpha.8) (2026-10-02)
+## [1.3.0-alpha.8](https://github.com/snatalenko/node-cqrs/compare/v1.2.1...v1.3.0-alpha.8) (2026-10-02)
 
 ### Features
 
@@ -110,12 +112,24 @@
 * Move examples to a separate page ([46ba857](https://github.com/snatalenko/node-cqrs/commit/46ba8572293fde78498a5a3cd37b8eaca7135f18))
 * Improve setup and usage guides for library consumers ([2d05141](https://github.com/snatalenko/node-cqrs/commit/2d0514195eef408f60b3dd1f707b2dfa991519e6))
 
-## [1.2.2-beta.2](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.22...v1.2.2-beta.2) (2026-12-17)
+## [1.2.3](https://github.com/snatalenko/node-cqrs/compare/v1.2.2...v1.2.3) (2026-12-21)
 
 ### Build System
 
 * Bump minimum tested Node.js version to 20 for MongoDB driver compatibility ([8165600](https://github.com/snatalenko/node-cqrs/commit/8165600103c17359ce74f4401a46e89205c991e8))
 
+## [1.2.2](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.23...v1.2.2) (2026-12-21)
+
+## [1.3.0-alpha.23](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.22...v1.3.0-alpha.23) (2026-12-17)
+
+### Fixes
+
+* SQLite worker keeping prepared statements after their AsyncSqliteStatement is discarded ([d981527](https://github.com/snatalenko/node-cqrs/commit/d98152750e00e58eefda0e3af68a1c2c34523f31))
+
+### Build System
+
+* Update dev dependecies ([2e05ea6](https://github.com/snatalenko/node-cqrs/commit/2e05ea6422a6ca716db74bea7ab5799b50f15a1f))
+
 ## [1.3.0-alpha.22](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.21...v1.3.0-alpha.22) (2026-12-09)
 
 ### Security
@@ -195,7 +209,7 @@
 * Upgrade TS to v6 ([ea7df5d](https://github.com/snatalenko/node-cqrs/commit/ea7df5d87e894932df016053bae6761c486e64d2))
 * Upgrade dev dependencies ([5d4c697](https://github.com/snatalenko/node-cqrs/commit/5d4c69794dcad41fe1a6aec5a00ac3d288e750ab))
 
-## [1.3.0-alpha.8](https://github.com/snatalenko/node-cqrs/compare/v1.2.2-beta.1...v1.3.0-alpha.8) (2026-10-02)
+## [1.3.0-alpha.8](https://github.com/snatalenko/node-cqrs/compare/v1.2.1...v1.3.0-alpha.8) (2026-10-02)
 
 ### Features
 
@@ -205,7 +219,12 @@
 
 ### Changes
 
+* Register eventIdAugmenter by default in defaultEventDispatchPipeline ([1136781](https://github.com/snatalenko/node-cqrs/commit/113678103362f952a8616e522f4b9a54c8a35dee))
 * Rename `mongoDbFactory` to `eventStorageMongoDbFactory` for clarity ([14c9088](https://github.com/snatalenko/node-cqrs/commit/14c9088224e2f30adeddf5dc7d7c4bed77f9b855))
+
+### Fixes
+
+* eventIdAugmentor converting and overwriting non-string event IDs ([09d9e3b](https://github.com/snatalenko/node-cqrs/commit/09d9e3b08a9b27372ad9d89cdb6619e08d93909b))
 
 ### Performance Improvements
 
@@ -219,32 +238,14 @@
 
 ### Tests
 
+* Use compiled SQLite worker in tests for older Node.js versions ([03a30dd](https://github.com/snatalenko/node-cqrs/commit/03a30ddbdc791f73160a8fefddae1c0188127fb9))
 * Handle examples run without infrastructure services available ([fd1494a](https://github.com/snatalenko/node-cqrs/commit/fd1494a2e3c51a11744aaeeb379f4434a46e1a0a))
 
 ### Documentation
 
+* Fix changelog ([7326958](https://github.com/snatalenko/node-cqrs/commit/73269580b8adf24eb1844144b47c51d0a2d909d3))
 * Move examples to a separate page ([46ba857](https://github.com/snatalenko/node-cqrs/commit/46ba8572293fde78498a5a3cd37b8eaca7135f18))
 * Improve setup and usage guides for library consumers ([2d05141](https://github.com/snatalenko/node-cqrs/commit/2d0514195eef408f60b3dd1f707b2dfa991519e6))
-
-## [1.2.2-beta.1](https://github.com/snatalenko/node-cqrs/compare/v1.2.2-beta.0...v1.2.2-beta.1) (2026-10-02)
-
-### Tests
-
-* Use compiled SQLite worker in tests for older Node.js versions ([03a30dd](https://github.com/snatalenko/node-cqrs/commit/03a30ddbdc791f73160a8fefddae1c0188127fb9))
-
-## [1.2.2-beta.0](https://github.com/snatalenko/node-cqrs/compare/v1.2.1...v1.2.2-beta.0) (2026-09-11)
-
-### Changes
-
-* Register eventIdAugmenter by default in defaultEventDispatchPipeline ([1136781](https://github.com/snatalenko/node-cqrs/commit/113678103362f952a8616e522f4b9a54c8a35dee))
-
-### Fixes
-
-* eventIdAugmentor converting and overwriting non-string event IDs ([09d9e3b](https://github.com/snatalenko/node-cqrs/commit/09d9e3b08a9b27372ad9d89cdb6619e08d93909b))
-
-### Documentation
-
-* Fix changelog ([7326958](https://github.com/snatalenko/node-cqrs/commit/73269580b8adf24eb1844144b47c51d0a2d909d3))
 
 ## [1.2.1](https://github.com/snatalenko/node-cqrs/compare/v1.2.0...v1.2.1) (2026-08-21)
 
