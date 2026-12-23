@@ -1,3 +1,9 @@
+## [1.3.0-alpha.25](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.24...v1.3.0-alpha.25) (2026-12-23)
+
+### Documentation
+
+* add deployment diagrams and clarify supported storage and messaging options ([fea48f9](https://github.com/snatalenko/node-cqrs/commit/fea48f9ba3ecbc9b3f8cbd2b66fc5e5a39b8e7a2))
+
 ## [1.3.0-alpha.24](https://github.com/snatalenko/node-cqrs/compare/v1.2.3...v1.3.0-alpha.24) (2026-12-21)
 
 ## [1.3.0-alpha.23](https://github.com/snatalenko/node-cqrs/compare/v1.3.0-alpha.22...v1.3.0-alpha.23) (2026-12-17)
