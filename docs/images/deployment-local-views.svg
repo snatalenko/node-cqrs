@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Open in diagrams.net to edit the embedded diagram. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="442" viewBox="0 0 1080 442"
+ role="img" aria-label="Two nodes share PostgreSQL or MongoDB event storage and maintain independent local views." font-family="Arial, Helvetica, sans-serif"
+ content="&lt;mxfile host=&quot;app.diagrams.net&quot;&gt;&lt;diagram name=&quot;Deployment&quot; id=&quot;local-views&quot;&gt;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&lt;/diagram&gt;&lt;/mxfile&gt;">
+<style>
+	@media (prefers-color-scheme: dark) {
+		[fill="#F0EAFE"] { fill: #332853; }
+  [fill="#E3F2FF"] { fill: #153556; }
+  [fill="#FFEDDE"] { fill: #492C1E; }
+  .ink { fill: #F0F6FC; }
+		.body { fill: #C6D4E5; }
+		.surface { fill: #171F2B; }
+		.framework { fill: #234D78; stroke: #5484B0; stroke-width: 1.5; }
+		.bus { color: #FF9B53; }
+		.read { color: #77C4FF; }
+		.event { color: #C0A2FF; }
+		.bus, .read, .event { fill: currentColor; }
+		.bus[stroke], .read[stroke], .event[stroke] { stroke: currentColor; fill: none; }
+	}
+</style>
+<g id="a">
+<linearGradient id="fill3" x2="0" y2="1"><stop stop-color="#1B3B5D"/><stop offset="1" stop-color="#102640"/></linearGradient>
+<rect class="framework" x="19" y="11" width="222" height="88" rx="16" fill="url(#fill3)"/>
+<svg x="46" y="29" width="52" height="52" viewBox="0 0 64 64"><g transform="translate(0 7)"><rect x="4" y="0" width="56" height="22" rx="5" fill="#9FEAD7"/><path d="M4 13h56v4q0 5-5 5H9q-5 0-5-5Z" fill="#40B998"/><circle cx="14" cy="8" r="3" fill="#135067"/><path d="M33 8h19" stroke="#135067" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(0 34)"><rect x="4" y="0" width="56" height="22" rx="5" fill="#9FEAD7"/><path d="M4 13h56v4q0 5-5 5H9q-5 0-5-5Z" fill="#40B998"/><circle cx="14" cy="8" r="3" fill="#135067"/><path d="M33 8h19" stroke="#135067" stroke-width="3" stroke-linecap="round"/></g></svg>
+<text x="112" y="65" font-size="29" fill="#FFFFFF" font-weight="bold">Node A</text>
+</g>
+<g id="b">
+<linearGradient id="fill6" x2="0" y2="1"><stop stop-color="#1B3B5D"/><stop offset="1" stop-color="#102640"/></linearGradient>
+<rect class="framework" x="839" y="11" width="222" height="88" rx="16" fill="url(#fill6)"/>
+<svg x="866" y="29" width="52" height="52" viewBox="0 0 64 64"><g transform="translate(0 7)"><rect x="4" y="0" width="56" height="22" rx="5" fill="#9FEAD7"/><path d="M4 13h56v4q0 5-5 5H9q-5 0-5-5Z" fill="#40B998"/><circle cx="14" cy="8" r="3" fill="#135067"/><path d="M33 8h19" stroke="#135067" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(0 34)"><rect x="4" y="0" width="56" height="22" rx="5" fill="#9FEAD7"/><path d="M4 13h56v4q0 5-5 5H9q-5 0-5-5Z" fill="#40B998"/><circle cx="14" cy="8" r="3" fill="#135067"/><path d="M33 8h19" stroke="#135067" stroke-width="3" stroke-linecap="round"/></g></svg>
+<text x="932" y="65" font-size="29" fill="#FFFFFF" font-weight="bold">Node B</text>
+</g>
+<g id="store">
+<svg x="495" y="16" width="90" height="78" viewBox="0 0 120 104"><g transform="translate(0 52)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#9875FF"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#6A47D0"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#D1C2FF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g><g transform="translate(0 26)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#9875FF"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#6A47D0"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#D1C2FF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g><g transform="translate(0 0)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#9875FF"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#6A47D0"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#D1C2FF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g></svg>
+<text x="540" y="129" font-size="26" class="ink" fill="#102842" font-weight="bold" text-anchor="middle">Shared event storage</text>
+<rect x="399" y="144" width="148" height="36" rx="10" fill="#F0EAFE"/>
+<text x="473" y="169" font-size="20" class="event" fill="#6944C3" font-weight="bold" text-anchor="middle">PostgreSQL</text>
+<rect x="557" y="144" width="124" height="36" rx="10" fill="#F0EAFE"/>
+<text x="619" y="169" font-size="20" class="event" fill="#6944C3" font-weight="bold" text-anchor="middle">MongoDB</text>
+</g>
+<path d="M0 0 L-13 -7 V7 Z" class="event" fill="#6944C3" transform="translate(241 55) rotate(180)"/>
+<path d="M0 0 L-13 -7 V7 Z" class="event" fill="#6944C3" transform="translate(496 55) rotate(0)"/>
+<path d="M249 55 L488 55" class="event" stroke="#6944C3" stroke-width="3" fill="none"/>
+<g id="aview">
+<svg x="85" y="216" width="90" height="78" viewBox="0 0 120 104"><g transform="translate(0 52)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#379FF4"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#195BA8"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#9BDAFF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g><g transform="translate(0 26)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#379FF4"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#195BA8"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#9BDAFF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g><g transform="translate(0 0)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#379FF4"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#195BA8"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#9BDAFF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g></svg>
+<text x="130" y="329" font-size="26" class="ink" fill="#102842" font-weight="bold" text-anchor="middle">Local view A</text>
+<rect x="10" y="344" width="102" height="36" rx="10" fill="#E3F2FF"/>
+<text x="61" y="369" font-size="18" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">In-memory</text>
+<rect x="118" y="344" width="67" height="36" rx="10" fill="#E3F2FF"/>
+<text x="151.5" y="369" font-size="18" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">SQLite</text>
+<rect x="191" y="344" width="59" height="36" rx="10" fill="#E3F2FF"/>
+<text x="220.5" y="369" font-size="18" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">Redis</text>
+<rect x="10" y="390" width="124" height="36" rx="10" fill="#E3F2FF"/>
+<text x="72" y="415" font-size="18" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">PostgreSQL</text>
+<rect x="140" y="390" width="110" height="36" rx="10" fill="#E3F2FF"/>
+<text x="195" y="415" font-size="18" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">MongoDB</text>
+</g>
+<path d="M0 0 L-13 -7 V7 Z" class="read" fill="#1169B1" transform="translate(130 99) rotate(-90)"/>
+<path d="M0 0 L-13 -7 V7 Z" class="read" fill="#1169B1" transform="translate(130 216) rotate(90)"/>
+<path d="M130 107 L130 208" class="read" stroke="#1169B1" stroke-width="3" fill="none"/>
+<path d="M0 0 L-13 -7 V7 Z" class="event" fill="#6944C3" transform="translate(839 55) rotate(0)"/>
+<path d="M0 0 L-13 -7 V7 Z" class="event" fill="#6944C3" transform="translate(584 55) rotate(180)"/>
+<path d="M831 55 L592 55" class="event" stroke="#6944C3" stroke-width="3" fill="none"/>
+<g id="bview">
+<svg x="905" y="216" width="90" height="78" viewBox="0 0 120 104"><g transform="translate(0 52)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#379FF4"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#195BA8"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#9BDAFF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g><g transform="translate(0 26)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#379FF4"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#195BA8"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#9BDAFF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g><g transform="translate(0 0)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#379FF4"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#195BA8"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#9BDAFF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g></svg>
+<text x="950" y="329" font-size="26" class="ink" fill="#102842" font-weight="bold" text-anchor="middle">Local view B</text>
+<rect x="830" y="344" width="102" height="36" rx="10" fill="#E3F2FF"/>
+<text x="881" y="369" font-size="18" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">In-memory</text>
+<rect x="938" y="344" width="67" height="36" rx="10" fill="#E3F2FF"/>
+<text x="971.5" y="369" font-size="18" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">SQLite</text>
+<rect x="1011" y="344" width="59" height="36" rx="10" fill="#E3F2FF"/>
+<text x="1040.5" y="369" font-size="18" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">Redis</text>
+<rect x="830" y="390" width="124" height="36" rx="10" fill="#E3F2FF"/>
+<text x="892" y="415" font-size="18" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">PostgreSQL</text>
+<rect x="960" y="390" width="110" height="36" rx="10" fill="#E3F2FF"/>
+<text x="1015" y="415" font-size="18" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">MongoDB</text>
+</g>
+<path d="M0 0 L-13 -7 V7 Z" class="read" fill="#1169B1" transform="translate(950 99) rotate(-90)"/>
+<path d="M0 0 L-13 -7 V7 Z" class="read" fill="#1169B1" transform="translate(950 216) rotate(90)"/>
+<path d="M950 107 L950 208" class="read" stroke="#1169B1" stroke-width="3" fill="none"/>
+</svg>

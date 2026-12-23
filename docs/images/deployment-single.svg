@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Open in diagrams.net to edit the embedded diagram. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="318" viewBox="0 0 1080 318"
+ role="img" aria-label="One node can store events and views in memory, SQLite, PostgreSQL or MongoDB. Redis is also available for view storage." font-family="Arial, Helvetica, sans-serif"
+ content="&lt;mxfile host=&quot;app.diagrams.net&quot;&gt;&lt;diagram name=&quot;Deployment&quot; id=&quot;single&quot;&gt;7Vtbk6K8Fv01PJ6ukIDKI4hiPA1eQG15Q2AwysVCWoFf/xUIii0z7bQ6l562amokJJtk7732iis0hdpeLIXGZikHlu1SEDghsSgkUhDSFIRFg0pSu2gEh9aN4dhn3bIG1TTcy9YZsaJlObpVGd+zibOMDncQ3cpuoA6F2mEQRIdvXty23WxW5ZwOo7vfuXt8aGj70TUDjM3mckhhZWeHkR2fNxnua7G+Q8M2SsoFO2HwuqGQcFyFF0t24NlRmFAQlHa4w7ikuCzs7k8egqXpZcU5rdahzdgWzzoaPq2Ngt1iefVLhZcLPa7+J5caBq++ZWd2aQoJxmIbuK+RzYdmkSZ56/EKQQoJ34jrtgM3CHMLiBaQwIoUErZRGKzt8o4f+PaxsUwbQCHBCQ2L2H5UNQFgg6neE0lomxEJfAqJ2+A1G/vjYICzWIBfFwp0v1Bsl8Ym+0q8HI+Csd3YZmbzG4mzCAnFDdEyIoNC/OESdrc7h4JC7LkUbA97CtQTgVnM4lczBcTojYEpBrtnZCErYZGcsDvTM3fyit/LbS61PJPgnr7RX6z2AjkcXvGO3Oahkv/DjgXdtSVl7ZMEEyHQZ65v9EaH6xXT0hMBmF731YT6zvQAh/1xMp+x6ULqAl119lg0N1k/05uurLbADFUMMBHYoYr3mAjImI2BIQKiaHOCpaVrzKzAEgGRV5jgXj/rT2MieMYs3g5VvBpM9O5oMkKYtCgoDHvC0pIcRxcB0bSRI2tKoGg6VHqdPRYnkaLytCq68bM2ceQ2oJ+1qVG1pohCe6CtmcKapGxMT9nqqrCyszloI4IlJZsrg4mQDFWcVkfLmkzL4rx2LnKKxWUga2uCewowPS7UNUBw2kkVjYdKgh0TjZMFjNznF2uj98ZBYT21ev2dASfRQnJf9ZmyNEVATI+jF96IPKdM6xma+VxNx+r1lwtf8RaoHw3VfhGHeGlJk0Bu86nSXpPhKk70mQJwL4vhiODeOosxwb3jU2mFYMeQphsdLsFQxYlMsGP6ecwJlvTNQtpzmMjseD0VxqKZz8KUusBoC+uh2leUNh/L0KEVfw5MjXcUFdBYnOLBSyeLwP5Zm0TKNKjaAnIHswPNyW3NoZvMYexiScniHWd5N0fZPB2Ce5jDK7k6NpbTyV5ZXc5DTmVnIDnxQD159zxOJ++e8lo+RUilt8aMdeewux+q/WSBpq96G++Gq/1OzzyPFKinTAbWd6oRQ59TQ+uiHrE15ahsu6UcMR8uR0pg2RclKbLjiELCMvLconobLnGyquza37I7mU1iGi5fNHvEsty87m8Mk/hOMaqWGqo8UjTtlySy1Y1h2nnbPjQyGv4W+FFBQJArrruGR9zMv3xIDLfsVMycLq4rFNPNP+9yOmieRQ42nxC8CF6LuQweYp7uwCbbKAjtX7qLYcCbXG1cLLfBspfrpctUu2W57OVSKx74e+kzlrP/NR5UKW6g8WcUp6ROVp593DtQpu5xyUIDpCjr2/nL2P2/yDuKhg8UWi11Kh8r7jxVJh16kH0n/B6LxbO1tSOn05ms6WdkN9AcpEx0qY6u5nssdpAqduLBtMaqykO5zdPyeRGHI22ExiKfF2J9Fm+NFyEtyVPJSOZAnrFyIhQ2I1Jby8h1XrGldOSJnIzX8zpCSOQjIcioJOLnVac6XhqvdakcfzVFJgrJKXI/fxkHWBpxeA1iLHbgdCXTI23CZt8Lv2YeigcqnyrTeay4Z55gB6JJl08/o8Y8Dywsax22xmaMxczzk3hGsKN77nYhZpsEXVBEqyPn1BO7CynemD2l9AY8eaMDc2/m26dso9E/evtoC4ziUdqXxiS3tTJe+quFNHHmea7mW7BVHo3ULKn2VVar4/WDZ8mJBt/f8vFf+fqRfD3UEwoKt/7Y4cBlvW7egZ0aN5Trzi4bkxXsIMzr7h+/02h8cKdBA9hi4Ls7DRqd7zSYJ3C5TYR0DfUi+ukOO8XmPbn351QECC5VhC7o8N3OdSoC/cT+HES4S22GhlyNZxu3+7V1g1+x/z/P9oLigdfBw7T9yA5/B0DABwHS4Bimjd6LIHpiz2PYfGrURLHmd9Q9dqbcp0YHjbj38MGhx8DjpDl/wLPq6JlE9hc4IM3A98HRaj4GGzT9qcEB3/q2hjyY1oPQAW9w7TDYRk5oq6PnL4RAyHBX0AdiHgQR9KkhwoAr9lfMgyDC3OBaOfCdQBS+8AEZGl6zweK4BwGE/a7KaVtvTqO3wWto2m/E7MgIHfsy/JWY2r7Fh2Gwp5C4cANzTSHB9q0uyeaU+832y7NwJg+cEUZvB+SNlSH5dWXQOTLPcYQusqEaHDsm0Us5kZhE8yx/cuRlV0M7JJ6dJ16eVbYfhclL3gUAmoWNJt1k2SZkaQ60mLLDwQaiGZZu0JADCEK2BRrl7bdG6/MjtF0jIrvzENSFOh/Kh6GRVDpsAuJH2+NtCnYPPU5JcXzUVXmyI/b+9+rhTeYXCuJ0jcRycsGXIH5XQVxOTXa8noO7CYzxQJu2R8Wp5m0Co8yO1mPhrxXEUyV1pfFqdCdBvMMqk74wuIcgnrrtcaf7Vwri/1y+/vGCON38eLme5v2+9PAf6OFN7vRpXdIwBOBR4jjduiMP3/7zrYO6MH954W8Xx2nu4379N8Rxmm5wAv0RcRxUPvDXKeUQfGao/EalvO4N6Gsd+w8I5dcBpU4o/zFQHqWa1720/Xlw8jtF87p3sK/17D+imV8HljrN/B1WeZSAXvci6+dBy+/Uz+teurzWs/+CfH4dVOrl8x+D5VFaOmx8ZqywZYn5PlZaj4LKDT/vx7ZFtl9AgSxq/TRQmuyDgNK646HTKRH+9DOnY6DKM6fTOdO8cgL1Wc6cvHiYNVR/w52zbXk63/3YGRUFu6c/aj10P/3NLer8Bw==&lt;/diagram&gt;&lt;/mxfile&gt;">
+<style>
+	@media (prefers-color-scheme: dark) {
+		[fill="#F0EAFE"] { fill: #332853; }
+  [fill="#E3F2FF"] { fill: #153556; }
+  .ink { fill: #F0F6FC; }
+		.body { fill: #C6D4E5; }
+		.surface { fill: #171F2B; }
+		.framework { fill: #234D78; stroke: #5484B0; stroke-width: 1.5; }
+		.bus { color: #FF9B53; }
+		.read { color: #77C4FF; }
+		.event { color: #C0A2FF; }
+		.bus, .read, .event { fill: currentColor; }
+		.bus[stroke], .read[stroke], .event[stroke] { stroke: currentColor; fill: none; }
+	}
+</style>
+<g id="app">
+<linearGradient id="fill3" x2="0" y2="1"><stop stop-color="#1B3B5D"/><stop offset="1" stop-color="#102640"/></linearGradient>
+<rect class="framework" x="19" y="11" width="222" height="88" rx="16" fill="url(#fill3)"/>
+<svg x="60" y="29" width="52" height="52" viewBox="0 0 64 64"><g transform="translate(0 7)"><rect x="4" y="0" width="56" height="22" rx="5" fill="#9FEAD7"/><path d="M4 13h56v4q0 5-5 5H9q-5 0-5-5Z" fill="#40B998"/><circle cx="14" cy="8" r="3" fill="#135067"/><path d="M33 8h19" stroke="#135067" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(0 34)"><rect x="4" y="0" width="56" height="22" rx="5" fill="#9FEAD7"/><path d="M4 13h56v4q0 5-5 5H9q-5 0-5-5Z" fill="#40B998"/><circle cx="14" cy="8" r="3" fill="#135067"/><path d="M33 8h19" stroke="#135067" stroke-width="3" stroke-linecap="round"/></g></svg>
+<text x="126" y="65" font-size="29" fill="#FFFFFF" font-weight="bold">Node</text>
+</g>
+<g id="store">
+<svg x="401" y="16" width="90" height="78" viewBox="0 0 120 104"><g transform="translate(0 52)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#9875FF"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#6A47D0"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#D1C2FF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g><g transform="translate(0 26)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#9875FF"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#6A47D0"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#D1C2FF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g><g transform="translate(0 0)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#9875FF"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#6A47D0"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#D1C2FF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g></svg>
+<text x="514" y="64" font-size="26" class="ink" fill="#102842" font-weight="bold">Event storage</text>
+<rect x="401" y="107" width="129" height="36" rx="10" fill="#F0EAFE"/>
+<text x="465.5" y="132" font-size="20" class="event" fill="#6944C3" font-weight="bold" text-anchor="middle">In-memory</text>
+<rect x="540" y="107" width="93" height="36" rx="10" fill="#F0EAFE"/>
+<text x="586.5" y="132" font-size="20" class="event" fill="#6944C3" font-weight="bold" text-anchor="middle">SQLite</text>
+<rect x="643" y="107" width="148" height="36" rx="10" fill="#F0EAFE"/>
+<text x="717" y="132" font-size="20" class="event" fill="#6944C3" font-weight="bold" text-anchor="middle">PostgreSQL</text>
+<rect x="801" y="107" width="124" height="36" rx="10" fill="#F0EAFE"/>
+<text x="863" y="132" font-size="20" class="event" fill="#6944C3" font-weight="bold" text-anchor="middle">MongoDB</text>
+</g>
+<path d="M0 0 L-13 -7 V7 Z" class="event" fill="#6944C3" transform="translate(241 55) rotate(180)"/>
+<path d="M0 0 L-13 -7 V7 Z" class="event" fill="#6944C3" transform="translate(402 55) rotate(0)"/>
+<path d="M249 55 L394 55" class="event" stroke="#6944C3" stroke-width="3" fill="none"/>
+<g id="view">
+<svg x="401" y="174" width="90" height="78" viewBox="0 0 120 104"><g transform="translate(0 52)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#379FF4"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#195BA8"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#9BDAFF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g><g transform="translate(0 26)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#379FF4"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#195BA8"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#9BDAFF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g><g transform="translate(0 0)"><path d="M1 16V35A59 16 0 0 0 119 35V16Z" fill="#379FF4"/><path d="M60 17H119V35A59 16 0 0 1 60 51Z" fill="#195BA8"/><ellipse cx="60" cy="16" rx="59" ry="16" fill="#9BDAFF"/><circle cx="20" cy="37" r="3.1" fill="#FFFFFF"/></g></svg>
+<text x="514" y="222" font-size="26" class="ink" fill="#102842" font-weight="bold">View storage</text>
+<rect x="401" y="265" width="129" height="36" rx="10" fill="#E3F2FF"/>
+<text x="465.5" y="290" font-size="20" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">In-memory</text>
+<rect x="540" y="265" width="93" height="36" rx="10" fill="#E3F2FF"/>
+<text x="586.5" y="290" font-size="20" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">SQLite</text>
+<rect x="643" y="265" width="148" height="36" rx="10" fill="#E3F2FF"/>
+<text x="717" y="290" font-size="20" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">PostgreSQL</text>
+<rect x="801" y="265" width="124" height="36" rx="10" fill="#E3F2FF"/>
+<text x="863" y="290" font-size="20" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">MongoDB</text>
+<rect x="935" y="265" width="84" height="36" rx="10" fill="#E3F2FF"/>
+<text x="977" y="290" font-size="20" class="read" fill="#1169B1" font-weight="bold" text-anchor="middle">Redis</text>
+</g>
+<path d="M0 0 L-13 -7 V7 Z" class="read" fill="#1169B1" transform="translate(130 99) rotate(-90)"/>
+<path d="M0 0 L-13 -7 V7 Z" class="read" fill="#1169B1" transform="translate(402 213) rotate(0)"/>
+<path d="M130 107 L130 195 Q130 213 148 213 L394 213" class="read" stroke="#1169B1" stroke-width="3" fill="none"/>
+</svg>

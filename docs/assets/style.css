@@ -138,6 +138,8 @@ a { color: var(--link); }
 
 .content { min-width: 0; padding: 38px 0 80px; }
 .document-header { margin-bottom: 34px; }
+.project-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.project-badges img { display: block; }
 .document-header h1 { margin: 0; font-size: 32px; line-height: 1.2; letter-spacing: -.02em; }
 .document-header p { max-width: 680px; margin: 8px 0 0; color: var(--muted); font-size: 16px; }
 .document-header .eyebrow { margin: 0 0 4px; color: var(--link); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -199,4 +201,8 @@ a { color: var(--link); }
   .sidebar { display: none; }
   .content { padding-top: 28px; }
   .document-header h1 { font-size: 28px; }
+}
+
+@media (max-width: 520px) {
+  .project-badges { display: grid; grid-template-columns: max-content max-content; justify-items: start; }
 }

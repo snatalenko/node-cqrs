@@ -17,115 +17,140 @@ and pluggable persistence and messaging.
 
 ## Features
 
-- **Plain messages**: Commands and events are ordinary typed objects without decorators or generated classes.
-- **Focused domain blocks**: Aggregates handle commands, projections build read models, and sagas coordinate work.
-- **Replaceable infrastructure**: Thin interfaces let applications provide their own storage, buses, locks, views,
-  and dispatch processors.
-- **Concurrency handling**: Commands are serialized per aggregate within a process; persistent event stores add
-  optimistic concurrency for distributed writers.
-- **Projection lifecycle**: Restore hooks, readiness locks, event deduplication, and checkpoints are available to
-  persistent views.
-- **Selective rehydration**: Aggregates can restore selected events and use optional snapshots.
-- **Dispatch pipelines**: Event batches pass through configurable persistence and processing pipelines with
-  concurrency limits.
+The framework supports both single-process and distributed CQRS applications. In distributed deployments,
+it helps prevent conflicting writes, deliver events across instances, and restore read models
+after interruptions.
 
-Infrastructure modules can be combined according to the deployment:
+`node-cqrs` provides the storage, messaging, and coordination code for these cases. You choose which
+parts to use and which to implement yourself.
 
-- `node-cqrs/sqlite` - embedded event storage and relational or JSON views;
-- `node-cqrs/mongodb` - distributed event storage and document views;
-- `node-cqrs/redis` - distributed document projection views;
-- `node-cqrs/postgresql` - transactional event storage and relational or JSON views;
-- `node-cqrs/rabbitmq` - distributed command and event buses;
-- `node-cqrs/workers` - worker-thread projections for CPU-intensive handlers.
+- **Plain JavaScript objects** - Serialize, log, and send commands and events with your existing tools.
+- **Concurrency control** - Skip writing per-aggregate command queues and version checks. The framework
+  handles command ordering within a process and shared event stores detect conflicting writes.
+- **Projection recovery** - Persistent views resume from checkpoints and skip events they've already
+  processed, so you can restart without rebuilding each view from scratch.
+- **Storage adapters** - Use [built-in adapters](#infrastructure) for SQLite, PostgreSQL, or MongoDB
+  to store events and views, or keep views in Redis.
+- **Cross-instance delivery** - Route commands and events through RabbitMQ or use the PostgreSQL
+  [event feed](#event-feeds) to distribute events without running a broker.
+- **Interchangeable components** - [Small interfaces](#messages-and-replacement-points) let you swap
+  databases or connect your own message broker without rewriting your domain logic.
 
 ## Installation
+
+The quick start requires Node.js 18 or later. You can run it without a database or message broker.
 
 ```bash
 npm install node-cqrs
 ```
 
-The built package supports Node.js 18 and later. The TypeScript examples can be executed directly with Node.js
-24 or later; earlier Node.js versions require normal TypeScript compilation or a loader.
+To use a database or RabbitMQ, install the matching driver listed under [Infrastructure](#infrastructure).
 
-The browser bundle exposes the browser-compatible core API. Database adapters, RabbitMQ, and Node.js worker
-threads are server-side modules. Infrastructure modules require their documented peer dependencies.
+The [browser example](examples/browser/README.md) uses the core library. Database adapters, RabbitMQ, and
+worker threads require Node.js.
 
 ## Quick Start
 
-This example defines one command, one event, and one read model entirely in memory:
+The example uses `.exposes()` from node-cqrs 1.3. On 1.2.x, replace the two-line projection registration
+with `builder.registerProjection(UsersProjection, 'users');`.
 
-```ts
+Save this as `users.mjs`. It creates a user, saves the `userCreated` event in memory, and looks up the user
+by ID. The data disappears when the process exits.
+
+```js
 import { AbstractAggregate, AbstractProjection, ContainerBuilder, InMemoryEventStorage } from 'node-cqrs';
-import type { IContainer, IEvent, Identifier } from 'node-cqrs';
-
-type UserRecord = {
-	username: string;
-};
-
-type UserCreatedEvent = IEvent<UserRecord>;
-type UsersView = Map<Identifier, UserRecord>;
 
 class UserAggregate extends AbstractAggregate {
-	createUser(payload: UserRecord) {
-		this.emit('userCreated', payload);
+	createUser({ username }) {
+		// Enforce business rules before emitting events.
+		if (!username.trim())
+			throw new Error('Username is required');
+
+		this.emit('userCreated', { username });
 	}
 }
 
-class UsersProjection extends AbstractProjection<UsersView> {
-	constructor() {
-		super({ view: new Map() });
-	}
-
-	userCreated(event: UserCreatedEvent) {
-		this.view.set(event.aggregateId!, event.payload);
+class UsersProjection extends AbstractProjection {
+	userCreated({ aggregateId, payload }) {
+		return this.view.create(aggregateId, payload);
 	}
 }
 
-interface AppContainer extends IContainer {
-	usersView: UsersView;
-}
-
-const builder = new ContainerBuilder<AppContainer>();
+const builder = new ContainerBuilder();
 builder.register(InMemoryEventStorage);
 builder.registerAggregate(UserAggregate);
-builder.registerProjection(UsersProjection, 'usersView');
+builder.registerProjection(UsersProjection).exposes(p => p.view, 'users');
 
 const container = builder.container();
-const { usersView, commandBus } = container;
+const users = container.users; // Accessing the view starts the projection.
 
-const [userCreated] = await commandBus.send('createUser', undefined, {
+const [created] = await container.commandBus.send({
+	type: 'createUser',
 	payload: { username: 'alice' }
 });
 
-console.log(usersView.get(userCreated.aggregateId!)); // { username: 'alice' }
+// Wait for the in-memory projection before reading the view.
+await container.eventStore.drain();
+console.log(await users.get(created.aggregateId));
 ```
 
-`InMemoryEventStorage` is useful for learning and tests; its events disappear when the process exits. Choose a
-persistent event store from [Infrastructure](#infrastructure) for an application that must survive restarts.
+```console
+$ node users.mjs
+{ username: 'alice' }
+```
+
+The [TypeScript example](examples/user-domain-ts/index.ts) adds commands to rename a user and change a
+password. Run it directly on Node.js 24 or later. On earlier versions, compile it first or use a TypeScript loader.
 
 ## How It Fits Together
 
-CQRS (Command Query Responsibility Segregation) separates commands that change application state from queries
-that read it. In `node-cqrs`, aggregates handle commands and projections build the views used by queries.
+**CQRS** (Command Query Responsibility Segregation) means you use separate code to change data and to
+read it. In the example, `createUser` asks for a change. The query `users.get(id)` reads the result.
 
-Event Sourcing records state changes as events. An aggregate restores its state by replaying its event history;
-projections use those events to build read models. `node-cqrs` combines these patterns for Node.js applications
-written in TypeScript or JavaScript.
+**Event sourcing** keeps a history of changes as a sequence of events. If Alice changes her username,
+the event store keeps both `userCreated` and `userRenamed`. The user directory only needs to show her current name.
 
-![Commands flow through aggregates and events update projections and sagas](docs/images/node-cqrs-flow.svg)
+![The command bus routes createUser to an aggregate. The event store saves userCreated and the event bus delivers it to a projection that updates the users view.](docs/images/node-cqrs-flow.svg)
 
-Domain behavior is split into three small blocks:
+1. The command bus routes `createUser` to the [aggregate](#aggregates). Its `createUser` method checks the
+   username and emits `userCreated`.
+2. The event store saves the event. The event bus delivers it to subscribers, which can react independently.
+3. The [projection](#projections-and-views) handles `userCreated` and adds a record to the `users` view.
+   Queries read that view directly.
+4. A [saga](#sagas) can respond to the same `userCreated` event by sending a `sendWelcomeEmail` command.
 
-- **[Aggregates](#aggregates)** restore write-side state, validate commands, and emit events.
-- **[Projections](#projections-and-views)** consume events and update read-side views.
-- **[Sagas](#sagas)** react to events and enqueue commands for multi-step processes.
+## Deployment Patterns
 
-The default runtime flow is:
+### Single Instance
 
-1. The command bus delivers a command to an aggregate command handler.
-2. The handler restores the target aggregate and invokes its command method.
-3. Emitted events pass through the event dispatch pipeline, including configured persistence.
-4. The event bus delivers committed events to projections, sagas, and other subscribers.
+Run commands, projections, and queries in one process. Use the in-memory setup from the
+[Quick Start](#quick-start) for tests, or [SQLite](src/sqlite) to keep events and views across restarts.
+
+![One node uses its own event store and view.](docs/images/deployment-single.svg)
+
+### Shared Event Storage and Views
+
+Use this when any instance should be able to serve the same queries. Each instance projects its own
+commits into a shared view. [PostgreSQL](src/postgresql) and [MongoDB](src/mongodb) support both event
+storage and views. You can also keep the shared view in [Redis](src/redis).
+
+![Two nodes read and update the same view and share one event store.](docs/images/deployment-shared-view.svg)
+
+### Shared Event Storage, Independent Views
+
+Keep a view in memory or in [SQLite](src/sqlite) on each instance for local reads. To keep the views
+current, deliver commits from other instances through the [PostgreSQL event feed](src/postgresql/README.md#multiple-application-instances)
+or, for a shared MongoDB store, the [RabbitMQ event bridge](src/rabbitmq/README.md#event-bridge-for-a-shared-event-store).
+
+![Each node maintains its own view from a shared event history.](docs/images/deployment-local-views.svg)
+
+### Independent Event Storage and Views
+
+Use this when services own separate event histories. Route each aggregate's commands to the service
+that owns it. An event bus such as [RabbitMQ](src/rabbitmq/README.md#events) delivers events to subscribers without
+replicating the stores. If a view depends on another service's events, plan how to replay them.
+
+![Each node owns its event store and view. Both exchange events through an event bus such as RabbitMQ.](docs/images/deployment-rabbitmq.svg)
 
 ## Messages And Replacement Points
 
@@ -519,8 +544,8 @@ projected once; see [Repeated Events](#repeated-events).
 
 Container dependencies are resolved lazily. Access each exposed projection view during startup to create its
 projection, subscribe it to the event store, and start restoration. Then await `restorePromises` before accepting
-requests that depend on those views. Destructuring exposed views from the container, as in the quick start, performs
-that initial resolution.
+requests that depend on those views. In the quick start, reading `container.users` starts the projection before the
+command runs.
 
 Event dispatch has two stages:
 

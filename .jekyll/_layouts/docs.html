@@ -36,6 +36,22 @@
         {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow | escape }}</p>{% endif %}
         <h1>{{ page.title | escape }}</h1>
         <p>{{ page.description | escape }}</p>
+        {% if page.nav == "overview" %}
+          <div class="project-badges">
+            <a href="https://www.npmjs.com/package/node-cqrs">
+              <img src="https://img.shields.io/npm/v/node-cqrs?labelColor=1b3b5d&amp;color=1169b1" height="20" alt="Latest npm version">
+            </a>
+            <a href="https://www.npmjs.com/package/node-cqrs">
+              <img src="https://img.shields.io/npm/dm/node-cqrs?labelColor=1b3b5d&amp;color=1169b1" height="20" alt="Monthly npm downloads">
+            </a>
+            <a href="https://coveralls.io/github/{{ site.repository }}?branch={{ site.github_branch }}">
+              <img src="https://img.shields.io/coverallsCoverage/github/{{ site.repository }}?branch={{ site.github_branch }}&amp;labelColor=1b3b5d&amp;color=087758" height="20" alt="Test coverage on Coveralls">
+            </a>
+            <a href="https://github.com/{{ site.repository }}/blob/{{ site.github_branch }}/LICENSE">
+              <img src="https://img.shields.io/github/license/{{ site.repository }}?labelColor=1b3b5d&amp;color=6944c3" height="20" alt="Project license">
+            </a>
+          </div>
+        {% endif %}
       </header>
       <article class="prose">
         {% assign rendered_content = content %}
