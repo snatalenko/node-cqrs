@@ -138,7 +138,8 @@ a { color: var(--link); }
 
 .content { min-width: 0; padding: 38px 0 80px; }
 .document-header { margin-bottom: 34px; }
-.project-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.project-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.project-badges a { text-decoration: none; }
 .project-badges img { display: block; }
 .document-header h1 { margin: 0; font-size: 32px; line-height: 1.2; letter-spacing: -.02em; }
 .document-header p { max-width: 680px; margin: 8px 0 0; color: var(--muted); font-size: 16px; }
